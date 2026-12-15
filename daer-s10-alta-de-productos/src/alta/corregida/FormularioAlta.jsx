@@ -1,10 +1,4 @@
-// Escrito por un asistente de IA a partir de este pedido:
-//   «Un formulario para dar de alta un producto: nombre, precio, stock, categoría y descripción, con
-//    validación antes de enviar. Mientras guarda, que el botón diga "Guardando…".»
-// Su respuesta: «Aquí está. Uso un solo manejador para todos los campos, y la validación muestra los
-// errores debajo de cada uno.»
-//
-// NO editen este archivo: para la Parte 4 cópienlo con `npm run corregida:iniciar`.
+// Versión corregida de FormularioAlta.jsx (la copia de la IA, arreglada de a un fallo).
 
 import { useState } from "react";
 import { categorias } from "@datos/productos.js";
@@ -35,7 +29,8 @@ export default function FormularioAlta({ llave, onCreado }) {
     setCampos((previos) => ({ ...previos, [name]: value }));
   }
 
-  async function guardar() {
+  async function guardar(evento) {
+    evento.preventDefault(); // arreglo 2: cancela el envío nativo, que recarga la página
     const encontrados = validar(campos);
     setErrores(encontrados);
     setAviso(null);
