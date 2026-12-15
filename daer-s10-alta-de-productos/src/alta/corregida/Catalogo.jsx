@@ -1,11 +1,4 @@
-// Escrito por un asistente de IA a partir de este pedido:
-//   «El catálogo: al abrir la página pide los productos a la API con useEffect, muestra "Cargando productos…"
-//    mientras espera y luego la tabla. Debajo, el formulario de alta: lo que se guarda aparece en la tabla.»
-// Su respuesta: «¡Hecho! Así la tabla siempre está sincronizada con la API, aunque otro usuario agregue
-// productos.»
-//
-// NO editen este archivo: para la Parte 4 cópienlo con `npm run corregida:iniciar`.
-
+// Versión corregida de Catalogo.jsx (arreglo 1: el useEffect pide la lista una sola vez).
 import { useEffect, useState } from "react";
 import { listarProductos } from "./api.js";
 import FormularioAlta from "./FormularioAlta.jsx";
@@ -26,7 +19,7 @@ export default function Catalogo({ llave }) {
         setError(true);
         setCargando(false);
       });
-  });
+  }, []);
 
   function agregar(nuevo) {
     setProductos((previos) => [...previos, nuevo]);
