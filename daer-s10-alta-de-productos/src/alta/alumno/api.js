@@ -8,6 +8,10 @@ export async function listarProductos() {
   const respuesta = await fetch(`${API_URL}/api/productos/`);
   // TODO 12. Si la respuesta no es ok, lanzar new ErrorApi(respuesta.status, cuerpo), donde cuerpo es el JSON
   //          que mandó la API (o null si no mandó JSON). Si es ok, devolver la lista.
+  if (!respuesta.ok) {
+    const cuerpo = await respuesta.json().catch(() => null);
+    throw new ErrorApi(respuesta.status, cuerpo);
+  }
   return respuesta.json();
 }
 
