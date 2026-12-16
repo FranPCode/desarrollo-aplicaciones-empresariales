@@ -1,13 +1,26 @@
+// src/Filtros.js
+import React from 'react';
 
-function Filtros({ filtrarTareas }) {
+function Filtros({ filtroActual, filtrarTareas }) {
+  const opciones = ["Todas", "Pendientes", "Completadas"];
+
   return (
-    <div>
-      <button onClick={() => filtrarTareas("Todas")}>Todas</button>
-      <button onClick={() => filtrarTareas("Pendientes")}>Pendientes</button>
-      <button onClick={() => filtrarTareas("Completadas")}>Completadas</button>
+    <div className="btn-group" role="group">
+      {opciones.map((opcion) => (
+        <button
+          key={opcion}
+          type="button"
+          className={
+            "btn btn-sm " +
+            (filtroActual === opcion ? "btn-primary" : "btn-outline-primary")
+          }
+          onClick={() => filtrarTareas(opcion)}
+        >
+          {opcion}
+        </button>
+      ))}
     </div>
   );
 }
 
 export default Filtros;
-

@@ -1,16 +1,25 @@
+// src/ListaTareas.js
+import React from 'react';
 import Tarea from './Tarea';
 
 function ListaTareas({ tareas, eliminarTarea, editarTarea, toggleCompletada }) {
+  if (tareas.length === 0) {
+    return (
+      <p className="text-center text-muted my-4">No hay tareas para mostrar.</p>
+    );
+  }
+
   return (
-    <ul>
-      {tareas.map((tarea, index) => (
+    <ul className="list-group">
+      {tareas.map((tarea) => (
         <Tarea
-          key={index}
+          key={tarea.id}
           tarea={tarea.texto}
           completada={tarea.completada}
-          onDelete={() => eliminarTarea(index)}
-          onEdit={(nuevoTexto) => editarTarea(index, nuevoTexto)}
-          onToggleCompletada={() => toggleCompletada(index)}
+          fecha={tarea.fecha}
+          onDelete={() => eliminarTarea(tarea.id)}
+          onEdit={(nuevoTexto) => editarTarea(tarea.id, nuevoTexto)}
+          onToggleCompletada={() => toggleCompletada(tarea.id)}
         />
       ))}
     </ul>
